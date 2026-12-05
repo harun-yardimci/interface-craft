@@ -118,6 +118,22 @@ Constant motion (marquee, progress, spinners): `linear`. No bounce/elastic curve
 - **Reduced motion** means gentler, not nothing: keep opacity and color changes, drop movement, scale and parallax.
 - **Review motion slowed down** (DevTools animations panel at 10-25%, or step frame by frame) and on a mid-range phone, not only on a fast laptop.
 
+**4. Animation principles, applied to UI.** Disney's principles still hold, scaled down to interface sizes and to the durations above. Use them to name what feels off in a motion review.
+| Principle | In an interface | Don't |
+| --- | --- | --- |
+| Squash and stretch | The press is the squash (`scale(0.97)` on `:active`); a switch knob stretches ~20% wider mid-travel and returns to round when it lands | Deform text, images or whole cards |
+| Anticipation | A cue before the action fires: hover lift, a long-press ring that fills before the menu opens, a swipe that reveals the red Delete action before it commits | Put a pull-back delay in front of a click response (see the Doherty threshold) |
+| Staging | One motion at a time per region: when a dialog opens, the page behind dims and holds still; a toast does not arrive while the list is re-sorting | Animate a badge, a toast and a list at once |
+| Pose to pose | Define the states (closed / open, idle / pressed) and let the browser interpolate with transitions | Per-frame JavaScript for a two-state change |
+| Follow through and overlapping action | Children arrive 30–80ms after their container (sheet, then its content); a spring settles without a visible bounce | Everything arriving on the same frame, or a bounce on product UI |
+| Slow in and slow out | The easing tokens above | `linear` on anything that starts and stops |
+| Arcs | Something that travels diagonally across the screen (a thumbnail flying to the cart, a FAB growing into a sheet) follows a curve: ease X and Y differently (`translateX` with `--ease-out`, `translateY` with `--ease-in-out`) or use `offset-path` | Arcs on short in-place moves; they stay straight |
+| Secondary action | A small flourish that confirms the main one: the check draws after "Saved", the count ticks after an add; under 300ms and never blocking the next input | A flourish that delays the next tap |
+| Timing | The duration table above | — |
+| Exaggeration | Push feedback slightly past physical for moments that matter: a wrong PIN shakes (~8px, 3 cycles, 300–400ms) next to the error text; a success moment on a rare, important completion | Motion as the only signal of an error or a state |
+| Solid drawing (depth) | One light source: a lifted element gets a larger, softer shadow and a slight scale, and the z-order matches the shadow; in dark mode elevation is a lighter surface, not a heavier shadow | Shadows that point different ways, or a "raised" element drawn under its neighbour |
+| Appeal | The sum of the rest: one easing set, the durations above, motion that passes the frequency gate | Polishing motion on a flow that does not work yet |
+
 **Gestures (drawers, sheets, swipe-to-dismiss)**
 - Dismiss on distance **or** velocity: e.g. ~25% of the sheet height, or a flick faster than ~0.4 px/ms (toasts: ~45px or 0.11 px/ms).
 - Past the limit, damp instead of stopping hard (logarithmic friction).

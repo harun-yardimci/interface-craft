@@ -14,7 +14,7 @@ Source catalog: Jon Yablonski's [Laws of UX](https://lawsofux.com/), consulted 2
 | [Von Restorff effect](https://lawsofux.com/von-restorff-effect/) | Several equally loud buttons → one primary action, others secondary/tertiary | Highlight multiple things at once |
 | [Tesler's law](https://lawsofux.com/teslers-law/) | Users re-enter derivable data → defaults, autofill, computed values (city from postcode) | Hide the inference; always keep it editable |
 | [Aesthetic-usability effect](https://lawsofux.com/aesthetic-usability-effect/) | Inconsistent visuals erode trust → coherent spacing, type, color | Let polish hide broken flows; test function separately |
-| [Doherty threshold](https://lawsofux.com/doherty-threshold/) | Actions feel unresponsive → acknowledge within ~100ms (pressed state), show pending state for longer work, skeletons for content | Add artificial delay |
+| [Doherty threshold](https://lawsofux.com/doherty-threshold/) | Actions feel unresponsive → acknowledge within ~100ms (pressed state); the system responds within ~400ms, and beyond that shows a pending state or progress (skeletons for content) | Add artificial delay |
 | [Peak-end rule](https://lawsofux.com/peak-end-rule/) | Weak or confusing endings → clear confirmation with a useful next step (receipt, "view order") | Cover a broken flow with confetti |
 
 ## Grouping
